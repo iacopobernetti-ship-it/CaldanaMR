@@ -115,8 +115,12 @@ namespace UnityEngine.XR.Templates.MRTTabletopAssets
             // Get the current seat's forward direction
             Vector3 seatForward = m_TableTop.GetSeat(TableTop.k_CurrentSeat).forward;
 
-            // Calculate the vector from the table center to the head
-            Vector3 tableToHead = m_Head.position - transform.position;
+            // Calculate the vector from the table center to the head.
+            // Modificato: si misura dal centro del tavolo nella posizione raggiunta, non dal
+            // manipolatore, che per il Free Move sta sul bordo; seatDistance e' quella del posto
+            // attuale (tavolo rettangolare).
+            Vector3 tableCenter = transform.TransformPoint(-m_InitialTableLocalPos);
+            Vector3 tableToHead = m_Head.position - tableCenter;
 
             // Calculate the new seat offset
             float newSeatOffset = Vector3.Project(-tableToHead, seatForward).magnitude - m_TableTop.seatDistance;

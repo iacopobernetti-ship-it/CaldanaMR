@@ -52,6 +52,17 @@ namespace UnityEngine.XR.Templates.MRTTabletopAssets
             float newAngle = GetRotationAngleBasedOnSeatNum(seatNum);
             float rotationAmount = newAngle - currentAngle;
             m_XROrigin.transform.RotateAround(transform.position, transform.up, rotationAmount);
+
+            // Tavolo rettangolare: la rotazione mantiene la distanza dal centro, ma il nuovo posto
+            // puo' essere piu' vicino o piu' lontano (lati lunghi/corti). Si sposta il giocatore
+            // lungo la direzione del posto della differenza tra le due distanze.
+            if (m_TableTop != null && seatNum >= 0)
+            {
+                float distanceDelta = m_TableTop.GetSeatDistance(seatNum) - m_TableTop.GetSeatDistance(prevSeat);
+                Vector3 seatForward = Vector3.ProjectOnPlane(m_TableTop.GetSeat(seatNum).forward, transform.up).normalized;
+                m_XROrigin.transform.position -= seatForward * distanceDelta;
+            }
+
             m_OnSeatChanged.Invoke(seatNum);
 
             transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
