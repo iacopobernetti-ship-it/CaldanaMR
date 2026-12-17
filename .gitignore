@@ -106,3 +106,5 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ss]ceneDependencyCache*
 # Cattura Profiler Unity (file enormi, non vanno versionati)
 /ProfilerCaptures/
+# MCP config (contains auth token)
+.mcp.json
